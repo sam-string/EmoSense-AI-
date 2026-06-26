@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmoSense AI — Real-Time Emotion Detector</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- face-api.js — local copy -->
+  <script src="face-api.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== ANIMATED BACKGROUND ORBS ===================== -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <!-- Brand -->
+      <div class="nav-brand">
+        <span class="brand-icon">🧠</span>
+        <span class="brand-name">EmoSense <span class="brand-accent">AI</span></span>
+      </div>
+
+      <!-- Badge -->
+      <div class="nav-badge">
+        <span class="badge-dot"></span>
+        Powered by face-api.js
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <h1 class="hero-title">
+      Read the Room,<br />
+      <span class="hero-gradient">In Real Time.</span>
+    </h1>
+    <p class="hero-sub">
+      AI-powered facial expression analysis — seven emotions, zero delay.
+    </p>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="main-grid">
+
+    <!-- ── LEFT: CAMERA CARD ── -->
+    <section class="card camera-card" id="cameraCard">
+
+      <!-- Video + canvas overlay wrapper -->
+      <div class="video-wrapper" id="videoWrapper">
+        <video
+          id="video"
+          autoplay
+          muted
+          playsinline
+          aria-label="Live webcam feed"
+        ></video>
+        <!-- Canvas sits on top of video for face-detection box -->
+        <canvas id="overlayCanvas"></canvas>
+
+        <!-- Corner decorations -->
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+
+      <!-- Dominant emotion display -->
+      <div class="emotion-display" id="emotionDisplay">
+        <span class="emotion-emoji" id="emotionEmoji">🤖</span>
+        <div class="emotion-info">
+          <span class="emotion-name" id="emotionName">Initialising…</span>
+          <span class="emotion-confidence" id="emotionConfidence">— %</span>
+        </div>
+      </div>
+
+      <!-- Status bar -->
+      <div class="status-bar" id="statusBar">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Loading models…</span>
+      </div>
+
+    </section>
+
+    <!-- ── RIGHT: ANALYTICS PANEL ── -->
+    <aside class="analytics-panel">
+
+      <!-- Emotion Bar Chart -->
+      <div class="card chart-card">
+        <h2 class="card-title">
+          <span class="card-title-icon">📊</span> Emotion Analysis
+        </h2>
+        <div class="bar-chart" id="barChart">
+          <!-- Bars injected by JS -->
+        </div>
+      </div>
+
+      <!-- Emotion History -->
+      <div class="card history-card">
+        <h2 class="card-title">
+          <span class="card-title-icon">🕒</span> Recent Detections
+        </h2>
+        <div class="history-strip" id="historyStrip">
+          <p class="history-empty">Detections will appear here…</p>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <span>Built with ❤️ &nbsp;|&nbsp; EmoSense AI</span>
+    <span class="footer-stack">
+      HTML &bull; CSS &bull; Vanilla JS &bull; face-api.js
+    </span>
+  </footer>
+
+  <!-- App Script -->
+  <script src="script.js"></script>
+
+</body>
+</html>
